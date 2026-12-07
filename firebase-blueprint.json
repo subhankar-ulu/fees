@@ -1,0 +1,308 @@
+{
+  "entities": {
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Tuition teacher profile, preferences, and approval status. Timestamps must be submitted as FieldValue.serverTimestamp().",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID matching the document ID."
+        },
+        "email": {
+          "type": "string",
+          "description": "Normalized lowercase trimmed email address."
+        },
+        "name": {
+          "type": "string",
+          "description": "Teacher display name."
+        },
+        "mobile": {
+          "type": "string",
+          "description": "Teacher mobile number stored as text."
+        },
+        "centreName": {
+          "type": "string",
+          "description": "Tuition centre name."
+        },
+        "address": {
+          "type": "string",
+          "description": "Optional centre address."
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Optional centre tagline."
+        },
+        "profilePhotoBase64": {
+          "type": "string",
+          "description": "Optional compressed profile photo data URI / Base64."
+        },
+        "bannerBase64": {
+          "type": "string",
+          "description": "Optional compressed banner image data URI / Base64."
+        },
+        "currencySymbol": {
+          "type": "string",
+          "description": "Currency symbol (default ₹)."
+        },
+        "defaultMonthlyFee": {
+          "type": "integer",
+          "description": "Default monthly fee in whole currency units (0 is valid)."
+        },
+        "monthlyDueDay": {
+          "type": "integer",
+          "description": "Day of the month fees become due (1 to 31)."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "bn", "hi"],
+          "description": "Selected app language code."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "APPROVED", "REJECTED", "REVOKED"],
+          "description": "Application approval status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp submitted via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp submitted via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "name",
+        "mobile",
+        "centreName",
+        "currencySymbol",
+        "defaultMonthlyFee",
+        "monthlyDueDay",
+        "language",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ApprovedEmail": {
+      "title": "ApprovedEmail",
+      "description": "Teacher approval record indexed by normalized lowercase email. Timestamps must be submitted as FieldValue.serverTimestamp().",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Normalized lowercase trimmed email matching document ID."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["APPROVED", "REJECTED", "REVOKED"],
+          "description": "Approval state enforced by security rules."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Verified administrator email who performed the action."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional administrator note or teacher name reference."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp submitted via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp submitted via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "email",
+        "status",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student enrolled by a teacher with effective-month fee and active/inactive status history. Timestamps must be submitted as FieldValue.serverTimestamp().",
+      "type": "object",
+      "properties": {
+        "teacherUid": {
+          "type": "string",
+          "description": "Owner teacher UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Student full name."
+        },
+        "rollNumber": {
+          "type": "string",
+          "description": "Student roll number stored as text to preserve leading zeroes."
+        },
+        "className": {
+          "type": "string",
+          "description": "Class or grade name."
+        },
+        "batch": {
+          "type": "string",
+          "description": "Batch or group name."
+        },
+        "guardianPhone": {
+          "type": "string",
+          "description": "Guardian phone number stored as text to preserve leading zeroes."
+        },
+        "monthlyFee": {
+          "type": "integer",
+          "description": "Current monthly fee in whole currency units (0 is valid)."
+        },
+        "admissionDate": {
+          "type": "string",
+          "description": "Admission date in YYYY-MM-DD format."
+        },
+        "admissionMonth": {
+          "type": "string",
+          "description": "Admission billing month in YYYY-MM format."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Current active enrollment status."
+        },
+        "photoBase64": {
+          "type": "string",
+          "description": "Optional compressed student photo Base64 string."
+        },
+        "feeHistory": {
+          "type": "string",
+          "description": "Pipe-delimited or structured effective-month fee history entries (YYYY-MM:amount)."
+        },
+        "statusHistory": {
+          "type": "string",
+          "description": "Pipe-delimited effective-month status history entries (YYYY-MM:ACTIVE|INACTIVE)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp submitted via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp submitted via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "teacherUid",
+        "name",
+        "rollNumber",
+        "className",
+        "batch",
+        "guardianPhone",
+        "monthlyFee",
+        "admissionDate",
+        "admissionMonth",
+        "active",
+        "feeHistory",
+        "statusHistory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Individual fee installment record committed with a retry-safe deterministic request ID as document ID. Timestamps must be submitted as FieldValue.serverTimestamp().",
+      "type": "object",
+      "properties": {
+        "teacherUid": {
+          "type": "string",
+          "description": "Owner teacher UID."
+        },
+        "requestId": {
+          "type": "string",
+          "description": "Deterministic idempotency request ID matching the document ID."
+        },
+        "studentId": {
+          "type": "string",
+          "description": "Student document ID."
+        },
+        "studentNameSnapshot": {
+          "type": "string",
+          "description": "Saved student name snapshot at the time of payment."
+        },
+        "studentRollSnapshot": {
+          "type": "string",
+          "description": "Saved student roll number snapshot at the time of payment."
+        },
+        "billingMonth": {
+          "type": "string",
+          "description": "Target billing month in YYYY-MM format."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Positive installment amount in whole currency units."
+        },
+        "paymentDate": {
+          "type": "string",
+          "description": "Actual date money was received in YYYY-MM-DD format."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["CASH", "UPI"],
+          "description": "Bookkeeping payment mode label."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional installment note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp submitted via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp submitted via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "teacherUid",
+        "requestId",
+        "studentId",
+        "studentNameSnapshot",
+        "studentRollSnapshot",
+        "billingMonth",
+        "amount",
+        "paymentDate",
+        "mode",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/teachers/{uid}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Teacher profiles and centre preferences."
+    },
+    "/teachers/{uid}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Manual student directory per teacher."
+    },
+    "/teachers/{uid}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Individual monthly fee installment records per teacher."
+    },
+    "/approved_emails/{normalizedEmail}": {
+      "schema": { "$ref": "#/entities/ApprovedEmail" },
+      "description": "Administrator-managed teacher email approvals."
+    }
+  }
+}

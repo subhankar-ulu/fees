@@ -1,0 +1,6 @@
+{
+  "name": "Fee Tracker",
+  "description": "Tuition teacher fee and student ledger with monthly installment tracking, administrator approvals, and PDF/CSV reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
